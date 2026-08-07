@@ -1,0 +1,70 @@
+﻿@model Concesionario.Models.Marca
+
+@{
+    ViewData["Title"] = "Crear Marca";
+}
+
+<h2 class="mb-4">Crear nueva marca</h2>
+<div asp-validation-summary="All" class="text-danger"></div>
+<form asp-action="Create" enctype="multipart/form-data">
+
+    <div class="mb-3">
+
+        <label asp-for="Nombre" class="form-label"></label>
+        <input asp-for="Nombre" class="form-control" placeholder="Ejemplo: Toyota" />
+        <span asp-validation-for="Nombre" class="text-danger"></span>
+
+    </div>
+
+
+    <div class="mb-3">
+        <label class="form-label">Logo de la marca</label>
+        <input type="file"
+               name="imagen"
+               class="form-control"
+               accept="image/*"
+               id="inputImagen" />
+    </div>
+
+
+    <div class="mb-3 text-center">
+        <img id="previewImagen"
+             src=""
+             style="max-height:150px; display:none;"
+             class="img-fluid border rounded p-2" />
+    </div>
+
+
+    <button type="submit" class="btn btn-success">
+        Guardar marca
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancelar
+    </a>
+</form>
+
+
+@section Scripts {
+    <script>
+
+        const inputImagen = document.getElementById("inputImagen");
+        const preview = document.getElementById("previewImagen");
+
+        inputImagen.addEventListener("change", function () {
+
+            const archivo = this.files[0];
+
+            if (!archivo) return;
+
+            const reader = new FileReader();
+
+            reader.onload = function (e) {
+                preview.src = e.target.result;
+                preview.style.display = "block";
+
+            };
+            reader.readAsDataURL(archivo);
+        });
+    </script>
+}

@@ -1,0 +1,69 @@
+﻿@model Concesionario.Models.Vehiculo
+
+@{
+    ViewData["Title"] = "Eliminar Vehículo";
+}
+
+<div class="card shadow-sm mt-4">
+    <div class="card-body">
+
+        <h4 class="text-danger">
+            ¿Estás seguro de eliminar este vehículo?
+        </h4>
+
+        <hr />
+
+        <dl class="row">
+
+            <dt class="col-sm-3">Marca</dt>
+            <dd class="col-sm-9">@Model.Marca</dd>
+
+            <dt class="col-sm-3">Modelo</dt>
+            <dd class="col-sm-9">@Model.Modelo</dd>
+
+            <dt class="col-sm-3">Tipo</dt>
+            <dd class="col-sm-9">@Model.Tipo</dd>
+
+            <dt class="col-sm-3">Precio</dt>
+            <dd class="col-sm-9">$@Model.Precio</dd>
+
+        </dl>
+
+        <form asp-action="DeleteConfirmed"
+              method="post"
+              onsubmit="return confirmarEliminacion()">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden"
+                   name="id"
+                   value="@Model.Id" />
+
+            <input type="hidden"
+                   name="tipo"
+                   value="@Model.Tipo" />
+
+            <button type="submit"
+                    class="btn btn-danger">
+                Eliminar
+            </button>
+
+            <a asp-action="Index"
+               asp-route-tipo="@Model.Tipo"
+               class="btn btn-secondary">
+                Cancelar
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+<script>
+    //Confirmar Eliminación
+    function confirmarEliminacion(){
+        return confirm(
+            "¿Estás seguro de eliminar este vehículo?"
+        );
+    }
+</script>

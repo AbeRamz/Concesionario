@@ -1,0 +1,44 @@
+﻿<div id="reporteAdmin" style="display:none;">
+    <h3>Reporte de Vehículos</h3>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Tipo</th>
+                <th>Cantidad</th>
+                <th>Precio Promedio</th>
+                <th>Precio Min</th>
+                <th>Precio Max</th>
+            </tr>
+        </thead>
+        <tbody id="tablaReportes"></tbody>
+    </table>
+</div>
+
+<script>
+    const esAdmin = @ViewBag.EsAdmin.ToString().ToLower();
+    const esSuperAdmin = @ViewBag.EsSuperAdmin.ToString().ToLower();
+
+        if (esAdmin || esSuperAdmin) {
+        document.getElementById("reporteAdmin").style.display = "block";
+
+        fetch("/api/reportes/vehiculos-por-tipo")
+            .then(res => res.json())
+            .then(data => {
+                const tabla = document.getElementById("tablaReportes");
+                tabla.innerHTML = "";
+
+                data.forEach(r => {
+                    tabla.innerHTML += `
+                        <tr>
+                            <td>${r.tipo}</td>
+                            <td>${r.cantidad}</td>
+                            <td>$${r.precioPromedio.toFixed(2)}</td>
+                            <td>$${r.precioMin.toFixed(2)}</td>
+                            <td>$${r.precioMax.toFixed(2)}</td>
+                        </tr>
+                    `;
+                });
+            });
+        }
+</script>

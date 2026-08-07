@@ -1,0 +1,79 @@
+﻿@model Concesionario.Models.Usuario
+
+@{
+    ViewData["Title"] = "Iniciar Sesión";
+    var siteKey = "6LcOpBotAAAAADkUN4yi9ubYxJTuDB2fLkvzn4JS";
+}
+
+<div class="container vh-100 d-flex justify-content-center align-items-center">
+    <div class="card shadow-lg p-4" style="width: 400px; border-radius:20px;">
+
+        <div class="text-center mb-4">
+            <h3 class="fw-bold">Concesionario</h3>
+            <p class="text-muted">Inicia sesión en tu cuenta</p>
+        </div>
+
+        @if (TempData["msg"] != null)
+        {
+            <div class="alert alert-success">@TempData["msg"]</div>
+        }
+        @if (TempData["relogin"] != null)
+        {
+            <div class="alert alert-success">@TempData["relogin"]</div>
+        }
+
+        <form asp-action="Login" asp-controller="Usuario" method="post" id="formLogin">
+            @Html.AntiForgeryToken()
+
+            <div class="mb-3">
+                <label class="form-label">Correo</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                    <input asp-for="Email" class="form-control" required />
+                </div>
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Contraseña</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                    <input asp-for="Contraseña" type="password" class="form-control" required />
+                </div>
+                <span asp-validation-for="Contraseña" class="text-danger"></span>
+            </div>
+
+            <!-- Google reCAPTCHA v2 -->
+            <div class="mb-3">
+                <div class="g-recaptcha" data-sitekey="@siteKey"></div>
+                <span class="text-danger" id="errorCaptcha"></span>
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-dark">Ingresar</button>
+            </div>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger text-center mt-3">@ViewBag.Error</div>
+            }
+
+            <div class="text-center mt-3">
+                <a asp-action="Registro">¿No tienes cuenta? Regístrate</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+<script>
+    document.getElementById("formLogin").addEventListener("submit", function (e) {
+        const captchaVal = grecaptcha.getResponse();
+        if (!captchaVal) {
+            document.getElementById("errorCaptcha").innerText = "Por favor completa el CAPTCHA.";
+            e.preventDefault();
+        } else {
+            document.getElementById("errorCaptcha").innerText = "";
+        }
+    });
+</script>

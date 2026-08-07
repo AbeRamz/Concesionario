@@ -1,0 +1,19 @@
+﻿@{
+    ViewData["Title"] = "Pago Cancelado";
+    var vehiculo = ViewBag.Vehiculo;
+}
+
+<div class="container vh-100 d-flex justify-content-center align-items-center">
+    <div class="card shadow p-5 text-center" style="border-radius:20px; max-width:500px;">
+        <div class="mb-4">
+            <i class="bi bi-x-circle-fill text-danger" style="font-size: 4rem;"></i>
+        </div>
+        <h3 class="fw-bold text-danger">Pago Cancelado</h3>
+        <p class="text-muted">No se realizó ningún cargo. Puedes intentarlo de nuevo cuando quieras.</p>
+        @if (vehiculo != null)
+        {
+            <a asp-controller="Pago" asp-action="ApartarVehiculo" asp-route-vehiculoId="@vehiculo.Id" class="btn btn-outline-primary mt-3">Intentar de nuevo</a>
+        }
+        <a asp-controller="Vehiculos" asp-action="Index" class="btn btn-secondary mt-3 ms-2">Ver vehículos</a>
+    </div>
+</div>

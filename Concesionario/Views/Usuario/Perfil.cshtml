@@ -1,0 +1,80 @@
+﻿@model Concesionario.Models.ViewModels.PerfilViewModel
+
+@{
+    ViewData["Title"] = "Mi Perfil";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+
+            <div class="card shadow p-4" style="border-radius:20px;">
+                <h4 class="fw-bold mb-1">Mi Perfil</h4>
+                <p class="text-muted mb-4">Consulta y edita tu información personal</p>
+
+                @if (TempData["msg"] != null)
+                {
+                    <div class="alert alert-success">@TempData["msg"]</div>
+                }
+
+                <form asp-action="Perfil" asp-controller="Usuario" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden" asp-for="Id" />
+
+                    <!-- Nombre -->
+                    <div class="mb-3">
+                        <label class="form-label">Nombre de usuario</label>
+                        <input asp-for="Name" class="form-control" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <!-- Email (solo lectura) -->
+                    <div class="mb-3">
+                        <label class="form-label">Correo electrónico</label>
+                        <input asp-for="Email" class="form-control" readonly />
+                        <small class="text-muted">El correo no puede modificarse.</small>
+                    </div>
+
+                    <!-- Teléfono -->
+                    <div class="mb-3">
+                        <label class="form-label">Teléfono</label>
+                        <input asp-for="Telefono" class="form-control" />
+                        <span asp-validation-for="Telefono" class="text-danger"></span>
+                    </div>
+
+                    <!-- Rol -->
+                    <div class="mb-3">
+                        <label class="form-label">Rol</label>
+                        <input asp-for="Rol" class="form-control" readonly />
+                    </div>
+
+                    <div class="d-grid mb-2">
+                        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+                    </div>
+                </form>
+
+                <hr />
+
+                <!-- Oposición -->
+                <form asp-action="SolicitarOposicion" asp-controller="Usuario" method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="d-grid mb-2">
+                        <button type="submit" class="btn btn-outline-warning"
+                                onclick="return confirm('¿Deseas enviar una solicitud de oposición al tratamiento de tus datos?')">
+                            Solicitar oposición al uso de mis datos
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Eliminar cuenta -->
+                <div class="d-grid">
+                    <a href="#" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalEliminarCuenta">
+                        Eliminar mi cuenta
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

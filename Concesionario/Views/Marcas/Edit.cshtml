@@ -1,0 +1,80 @@
+﻿@model Concesionario.Models.Marca
+
+@{
+    ViewData["Title"] = "Editar Marca";
+}
+
+<h2 class="mb-4">Editar marca</h2>
+
+<form asp-action="Edit" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="ImagenUrl" />
+
+    <div class="mb-3">
+        <label asp-for="Nombre" class="form-label"></label>
+        <input asp-for="Nombre" class="form-control" />
+        <span asp-validation-for="Nombre" class="text-danger"></span>
+    </div>
+
+    <!-- Imagen actual -->
+    <div class="mb-3 text-center">
+        <label class="form-label">Imagen actual</label><br />
+        <img src="@Model.ImagenUrl"
+             class="img-fluid border rounded p-2"
+             style="max-height:150px;" />
+    </div>
+
+
+    <!-- Nueva imagen -->
+    <div class="mb-3">
+        <label class="form-label">Cambiar logo (opcional)</label>
+        <input type="file"
+               name="imagen"
+               class="form-control"
+               accept="image/*"
+               id="inputImagen" />
+    </div>
+
+
+    <!-- Preview nueva imagen -->
+    <div class="mb-3 text-center">
+
+        <img id="previewImagen"
+             style="max-height:150px; display:none;"
+             class="img-fluid border rounded p-2" />
+    </div>
+
+
+    <button type="submit" class="btn btn-success">
+        Guardar cambios
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancelar
+    </a>
+</form>
+
+
+@section Scripts {
+    <script>
+
+        const inputImagen = document.getElementById("inputImagen");
+        const preview = document.getElementById("previewImagen");
+
+        inputImagen.addEventListener("change", function () {
+
+            const archivo = this.files[0];
+
+            if (!archivo) return;
+            const reader = new FileReader();
+
+            reader.onload = function (e) {
+                preview.src = e.target.result;
+                preview.style.display = "block";
+
+            };
+
+            reader.readAsDataURL(archivo);
+        });
+    </script>
+}

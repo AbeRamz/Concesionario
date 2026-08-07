@@ -1,0 +1,54 @@
+﻿@model Concesionario.Models.SobreNosotros
+
+<div class="container mt-5" style="max-width: 800px;">
+    <div class="card shadow-lg border-0 rounded-4 p-4">
+
+        <h2 class="text-center mb-4">Editar Sobre Nosotros</h2>
+
+        <form asp-action="Edit" method="post">
+            @Html.AntiForgeryToken()
+
+            <!-- MISIÓN -->
+            <div class="mb-4">
+                <label class="form-label fw-bold">
+                    <i class="bi bi-bullseye text-primary"></i> Misión
+                </label>
+                <textarea asp-for="Mision" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Mision" class="text-danger"></span>
+            </div>
+
+            <!-- VISIÓN -->
+            <div class="mb-4">
+                <label class="form-label fw-bold">
+                    <i class="bi bi-eye text-success"></i> Visión
+                </label>
+                <textarea asp-for="Vision" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Vision" class="text-danger"></span>
+            </div>
+
+            <!-- VALORES -->
+            <div class="mb-4">
+                <label class="form-label fw-bold">
+                    <i class="bi bi-gem text-warning"></i> Valores
+                </label>
+                <textarea asp-for="Valores" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Valores" class="text-danger"></span>
+            </div>
+
+            <!-- BOTONES -->
+            <div class="d-flex justify-content-between mt-4">
+                <a asp-controller="SobreNosotros"
+                   asp-action="Seccion"
+                   asp-route-tipo="Mision"
+                   class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+                <button type="submit" class="btn btn-success">
+                    Guardar cambios
+                </button>
+            </div>
+        </form>
+
+    </div>
+</div>

@@ -1,0 +1,62 @@
+﻿@model IEnumerable<Concesionario.Models.MFARequest>
+
+@{
+    ViewData["Title"] = "Revisar Solicitudes MFA";
+}
+
+<h2 class="mb-4">Solicitudes de Desactivación de MFA</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        No hay solicitudes pendientes en este momento.
+    </div>
+}
+else
+{
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Usuario</th>
+                <th>Email</th>
+                <th>MFA Actual</th>
+                <th>Fecha Solicitud</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var solicitud in Model)
+            {
+                <tr>
+                    <td>@solicitud.Usuario.Name</td>
+                    <td>@solicitud.Usuario.Email</td>
+                    <td>
+                        @(solicitud.Usuario.MFA_Activo ? "Activado" : "Desactivado")
+                    </td>
+                    <td>@solicitud.FechaSolicitud.ToLocalTime().ToString("g")</td>
+                    <td>
+                        <div class="d-flex gap-2">
+                            <form asp-controller="Usuario" asp-action="ProcesarSolicitudMFA" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="solicitudId" value="@solicitud.Id" />
+                                <input type="hidden" name="aprobar" value="true" />
+                                <button type="submit" class="btn btn-success btn-sm">
+                                    Desactivar MFA
+                                </button>
+                            </form>
+
+                            <form asp-controller="Usuario" asp-action="ProcesarSolicitudMFA" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="solicitudId" value="@solicitud.Id" />
+                                <input type="hidden" name="aprobar" value="false" />
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    Rechazar
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

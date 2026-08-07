@@ -1,0 +1,38 @@
+﻿
+<div class="container vh-70 d-flex justify-content-center align-items-center">
+    <div class="card shadow-lg p-4" style="width: 400px; border-radius:20px;">
+        <h2>Verificar código</h2>
+
+        <form asp-action="VerificarOtp" asp-controller="Usuario" method="post">
+            <input type="text" name="codigo" placeholder="Código OTP" required />
+            <button type="submit">Verificar</button>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger text-center">
+                    @ViewBag.Error
+                </div>
+            }
+        </form>
+<script>
+function verificar{
+    const codigo=document.getElementById("codigo").Value;
+    const userId=localStorage.getItem("userId");
+
+    fetch("/api/auth/verificar-otp", {
+        method: "POST",
+        headers:{
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ userId, codigo })
+    })
+    .then(res=>res.json())
+    .then(data=>{
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("refreshToken", data.refreshToken);
+
+        window.location.href="/";
+    })
+    .catch(()=>alert("Código incorrecto")
+}
+</script>

@@ -1,0 +1,87 @@
+﻿@model Concesionario.Models.Vehiculo
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+
+                <!-- IMAGEN -->
+                <img src="@Model.ImagenUrl"
+                     class="img-fluid"
+                     style="height:400px; object-fit:cover;" />
+
+                <div class="card-body p-4">
+
+                    <h3 class="fw-bold mb-3">
+                        <b>Marca:</b> @Model.Marca?.Nombre
+                    </h3>
+
+                    <div class="row">
+
+                        <div class="col-6 mb-2">
+                            <span class="text-muted">Tipo:</span><br />
+                            <b>@Model.Tipo</b>
+                        </div>
+
+                        <div class="col-6 mb-2">
+                            <span class="text-muted">Año:</span><br />
+                            <b>@Model.Year</b>
+                        </div>
+
+                        <div class="col-6 mb-2">
+                            <span class="text-muted">Estatus:</span><br />
+                            <span class="badge bg-success">@Model.Estatus</span>
+                        </div>
+
+                        <div class="col-6 mb-2">
+                            <span class="text-muted">Precio:</span><br />
+                            <b class="text-success fs-5">
+                                @Model.Precio?.ToString("C")
+                            </b>
+                        </div>
+
+                    </div>
+
+                    <hr />
+
+                    <!-- BOTÓN WHATSAPP -->
+                    <a class="btn btn-success btn-lg w-100 mt-3 shadow-sm"
+                       target="_blank"
+                       href="@ViewBag.WhatsAppLink">
+
+                        <i class="bi bi-whatsapp"></i>
+                        Cotizar por WhatsApp
+                    </a>
+
+                    <!-- Apartar -->
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <a asp-controller="Pago" asp-action="ApartarVehiculo" asp-route-vehiculoId="@Model.Id"
+                           class="btn btn-info">
+                            <i class="bi bi-credit-card"></i> Apartar este vehículo ($5,000 MXN)
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Usuario" asp-action="Login" class="btn btn-outline-success">
+                            Inicia sesión para apartar este vehículo
+                        </a>
+                    }
+
+                    <!-- BOTÓN SECUNDARIO -->
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary w-100 mt-2">
+                        Volver
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

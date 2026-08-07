@@ -1,0 +1,232 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+  overflow-x: hidden;
+}
+
+/* Ocultar panel Filtros */
+.panel-filtros {
+    overflow: hidden;
+    max-height: 600px;
+    opacity: 1;
+    transform: translateY(0);
+    transition:all 0.5s ease;
+}
+
+/* Estado inicial */
+.animacion-scroll {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+/* Estado */
+.animacion-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Estado oculto */
+.panel-filtros.oculto {
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(-20px);
+}
+
+.card{
+    transition:transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0px 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Botones magnéticos */
+.boton-magnetico{
+    transition:transform 0.2s;
+}
+
+/* carousel */
+.carousel-container {
+    position: relative;
+    max-width: 900px;
+    margin: auto;
+    overflow: hidden;
+}
+
+.carousel {
+    display: flex;
+    width: 100%;
+    grap: 0;
+    will-change: transform;
+    transition: transform 0.4s ease;
+}
+
+/* Slides */
+.slide {
+    min-width: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Imagen */
+.slide img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+@media (min-width:768px) {
+    .slide img {
+        height: 420px;
+    }
+}
+
+/* Botón eliminar */
+.slide form {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+}
+
+/* Botones carrusel */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    border: none;
+    color: white;
+    font-size: 28px;
+    padding: 10px 14px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.prev {
+    left: 10px;
+}
+
+.next {
+    right: 10px;
+}
+
+.carousel-btn:hover {
+    background: rgba(0,0,0,0.8);
+}
+
+/* Indicadores */
+.carousel-indicators{
+    position: absolute;
+    bottom: 10px;
+    width: 100px;
+    text-align: center;
+}
+
+.indicator{
+    width:12px;
+    height:12px;
+    background:white;
+    margin:5px;
+    border-radius:50%;
+    display:inline-block;
+    opacity:0.5;
+    cursor:pointer;
+}
+
+.indicator.active{
+    opacity:1;
+}
+
+.nuevo{
+    animation: aparecer 0.8s ease;
+}
+
+@keyframes aparecer{
+    from{
+        opacity:0;
+        transform:translateY(-10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Notificación */
+.notificacion {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #28a745;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    z-index: 999;
+}
+
+.oculto{
+    display:none;
+}
+
+.notificacion-nueva {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    animation: fadeIn 0.5s ease;
+}
+
+.img - marca {
+    height: 140px;
+    object-fit: contain;
+    padding: 10px;
+}
+
+.marca-card {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: all .5s ease;
+}
+
+.marca-card.visible {
+    opacity: 1;
+    transform: translateY(0)
+
+}
+
+/* Sobre Nosotros */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}

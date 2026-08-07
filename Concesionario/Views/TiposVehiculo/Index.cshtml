@@ -1,0 +1,37 @@
+﻿@model List<TipoVehiculo>
+
+<div class="row">
+
+    @foreach (var tipo in Model)
+    {
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+
+                <img src="@tipo.ImagenUrl"
+                     class="card-img-top"
+                     alt="@tipo.Nombre">
+
+                <div class="card-body text-center">
+
+                    <h5 class="card-title">
+                        @tipo.Nombre
+                    </h5>
+
+                    <p class="card-text">
+                        @tipo.Descripcion
+                    </p>
+
+                    <a asp-controller="Vehiculos"
+                       asp-action="Index"
+                       asp-route-tipo="@tipo.Nombre"
+                       class="btn btn-dark">
+
+                        Ver @tipo.Nombre
+
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    }
+</div>

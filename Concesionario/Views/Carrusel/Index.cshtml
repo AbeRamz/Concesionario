@@ -1,0 +1,29 @@
+﻿@model List<Concesionario.Models.CarruselItem>
+
+<h2>Administrar Carrusel</h2>
+
+<a asp-action="Create" class="btn btn-primary mb-3">
+    Agregar Imagen
+</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Imagen</th>
+            <th>Orden</th>
+            <th>Activo</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    <img src="@item.ImagenUrl" width="120" />
+                </td>
+                <td>@item.Orden</td>
+                <td>@item.Activo</td>
+            </tr>
+        }
+    </tbody>
+</table>

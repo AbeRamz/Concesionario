@@ -1,0 +1,95 @@
+﻿@model Concesionario.Models.Vehiculo
+
+@{
+    ViewData["Title"] = "Editar Vehículo";
+}
+
+<h2 class="mb-4">Editar Vehículo</h2>
+
+<form asp-action="Edit" enctype="multipart/form-data">
+
+    <input type="hidden" asp-for="Id" />
+    <div class="form-group">
+        <label>Marca</label>
+        <span asp-validation-for="MarcaId" class="text-danger"></span>
+        <select asp-for="MarcaId" asp-items="ViewBag.Marcas" class="form-control">
+            <option value="">-- Selecciona una marca --</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Modelo</label>
+        <input asp-for="Modelo" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Tipo</label>
+        <select asp-for="Tipo" class="form-control">
+            <option>SUV</option>
+            <option>Pickup</option>
+            <option>Deportivo</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Año</label>
+        <input asp-for="Year" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Estatus</label>
+        <select asp-for="Estatus" class="form-control">
+            <option>Nuevo</option>
+            <option>SemiNuevo</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Precio</label>
+        <input asp-for="Precio" class="form-control" />
+    </div>
+
+    <!-- Imagen actual -->
+    @if (Model.ImagenUrl != null)
+    {
+        <div class="mb-3">
+            <p>Imagen actual:</p>
+            <img src="@Model.ImagenUrl"
+                 width="150"
+                 class="img-thumbnail" />
+        </div>
+    }
+
+    <!-- Nueva imagen -->
+    <div class="mb-3">
+        <label class="form-label">Cambiar Imagen</label>
+        <input asp-for="ImagenFile"
+               type="file"
+               class="form-control" />
+    </div>
+    <form asp-controller="Vehiculos"
+          asp-action="Edit"
+          method="post"
+          onsubmit="return confirmarEdicion();"
+          style="display:inline;">
+
+        <button type="submit" class="btn btn-primary">
+            Guardar Cambios
+        </button>
+    </form>
+
+    <a asp-action="Index" 
+       asp-route-tipo="@Model.Tipo"
+       class="btn btn-secondary">
+        Cancelar
+    </a>
+
+</form>
+
+<script>
+    //confirmar Edición
+    function confirmarEdicion(){
+        return confirm(
+            "¿Estás seguro de editar este vehículo?"
+        );
+</script>

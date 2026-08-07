@@ -1,0 +1,115 @@
+﻿@model IEnumerable<Concesionario.Models.Marca>
+
+@{
+    ViewData["Title"] = "Marcas";
+}
+
+<h2 class="mb-4">Marcas del concesionario</h2>
+
+@if (TempData["Create"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Create"]
+    </div>
+}
+
+@if (TempData["Delete"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Delete"]
+    </div>
+}
+
+@if (TempData["Update"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Update"]
+    </div>
+}
+
+<!-- Botones Admin -->
+@if (User.IsInRole("Admin") || User.IsInRole("SuperAdmin"))
+{
+    <a asp-controller="Marcas"
+    asp-action="Create"
+    class="btn btn-success mb-4">
+        + Agregar Marca
+    </a>
+}
+
+<div class="row" id="contenedorMarcas">
+
+    @foreach (var marca in Model)
+    {
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4 marca-card">
+            <div class="card shadow-sm h-100">
+
+                <img src="@marca.ImagenUrl"
+                     class="card-img-top img-marca"
+                     loading="lazy"
+                     alt="@marca.Nombre">
+
+                <div class="card-body text-center">
+                    <h5 class="card-title">@marca.Nombre</h5>
+
+                    <a asp-controller="Vehiculos"
+                       asp-action="Index"
+                       asp-route-marca="@Uri.EscapeDataString(marca.Nombre)"
+                       class="btn btn-info btn-sm mb-2">
+                        Ver vehículos
+                    </a>
+
+                    @if (User.IsInRole("Admin") || User.IsInRole("SuperAdmin"))
+                    {
+                        <div>
+                            <a asp-action="Edit"
+                               asp-route-id="@marca.Id"
+                               class="btn btn-warning btn-sm">
+                                Editar
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@marca.Id"
+                               class="btn btn-danger btn-sm btn-eliminar">
+                                Eliminar
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const cards = document.querySelectorAll(".marca-card");
+            console.log("Cards encontradas:", cards.length);
+
+            cards.forEach((card, index) => {
+
+                setTimeout(() => {
+                    card.classList.add("visible");
+                }, index * 100);
+            });
+        });
+
+             //Confirmar eliminación
+        document.addEventListener("DOMContentLoaded", () => {
+            document.querySelectorAll(".btn-eliminar").forEach(btn => {
+
+                btn.addEventListener("click", e => {
+
+                    const confirmacion = confirm("¿Seguro que deseas eliminar esta marca?");
+
+                    if (!confirmacion) {
+                        e.preventDefault();
+                        return;
+                    }
+                });
+            });
+        });
+    </script>
+}

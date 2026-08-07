@@ -1,0 +1,262 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - Concesionario</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css?v=2" />
+</head>
+
+<body>
+    <!-- menú -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black opacity-100">
+        <div class="container-fluid">
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                Concesionario
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#menuPrincipal">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                    <!-- Vehículos -->
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Home" asp-action="Index">
+                            Vehiculos
+                        </a>
+                    </li>
+                    @if (User.IsInRole("Admin") || User.IsInRole("SuperAdmin"))
+                    {
+                        <li>
+                            <a class="nav-link" asp-controller="Reportes" asp-action="Index">
+                                Reportes
+                            </a>
+                        </li>
+                    }
+
+                    <!-- Marcas -->
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Marcas" asp-action="Index">
+                            Marca
+                        </a>
+                    </li>
+
+                    <!-- Sobre Nosotros -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button"
+                           data-bs-toggle="dropdown">
+                            Sobre Nosotros
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item" asp-controller="SobreNosotros" asp-action="Seccion" asp-route-tipo="Mision">
+                                    Misión
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-controller="SobreNosotros" asp-action="Seccion" asp-route-tipo="Vision">
+                                    Visión
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-controller="SobreNosotros" asp-action="Seccion" asp-route-tipo="Valores">
+                                    Valores
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- Contactanos -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Contáctanos
+                        </a>
+                        <ul class="dropdown-menu">
+
+                            <!-- Correo -->
+                            <li>
+                                <a class="dropdown-item"
+                                   asp-controller="Contactanos"
+                                   asp-action="Correo">
+                                    Correo
+                                </a>
+                            </li>
+
+                            <!-- LINKS DIRECTOS -->
+                            <li>
+                                <a class="dropdown-item"
+                                   href="https://wa.me/5214494025962"
+                                   target="_blank">
+                                    WhatsApp
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item"
+                                   href="https://www.instagram.com/abesin2345"
+                                   target="_blank">
+                                    Instagram
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item"
+                                   href="https://www.facebook.com/Abraham_Ramirez"
+                                   target="_blank">
+                                    Facebook
+                                </a>
+                            </li>
+
+                        </ul>
+                    </li>
+
+                    <!-- Sesion -->
+                    @if (!User.Identity.IsAuthenticated)
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Usuario" asp-action="Login">Login</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Usuario" asp-action="Registro">Regístrate</a>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button"
+                               data-bs-toggle="dropdown">
+                                @User.Identity.Name
+                           </a>
+                           <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item"
+                                       asp-controller="Usuario"
+                                       asp-action="CambiarPassword">
+                                        Cambia tu contraseña
+                                    </a>
+                                </li>
+                                <!-- Logout -->
+                                <li>
+                                    <form asp-controller="Usuario" asp-action="Logout" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="dropdown-item text-danger">
+                                            Logout
+                                        </button>
+                                    </form>
+                                </li>
+                                <!-- MFA -->
+                                <li>
+                                    <form asp-controller="Usuario" asp-action="ToggleMFAUsuarioActual" method="post" class="m-0">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="dropdown-item">
+                                            @(User.Claims.FirstOrDefault(c => c.Type == "MFA_Activo")?.Value == "True"
+                                                ? "Solicitar desactivación MFA"
+                                                : "Activar MFA")
+                                        </button>
+                                    </form>
+                                </li>
+                                <!-- Ver perfil -->
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Usuario" asp-action="Perfil">
+                                        Mi Perfil
+                                    </a>
+                                </li>
+                                <!-- Eliminar Cuenta -->
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <a class="dropdown-item text-danger" href="#" data-bs-toggle="modal" data-bs-target="#modalEliminarCuenta">
+                                        Eliminar mi cuenta
+                                    </a>
+                                </li>
+                           </ul>
+                        </li>
+                    }
+                    @if (User.IsInRole("SuperAdmin"))
+                    {
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                Panel SuperAdmin
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item"
+                                       asp-controller="Usuario"
+                                       asp-action="VerUsuarios">
+                                        Administrar Usuarios
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Usuario" asp-action="RevisarSolicitudesMFA">
+                                        Solicitudes de MFA
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item text-danger"
+                                       asp-controller="Account"
+                                       asp-action="Sesiones">
+                                        Sesiones activas
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Response -->
+    <div class="container mt-4">
+        @RenderBody()
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @RenderSection("Scripts", required: false)
+
+    <!-- Modal Eliminar Cuenta -->
+    <div class="modal fade" id="modalEliminarCuenta" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold text-danger">¿Eliminar tu cuenta?</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Esta acción es <strong>permanente e irreversible</strong>. Se eliminarán todos tus datos del sistema.</p>
+                    <p>¿Estás seguro de que deseas continuar?</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <form asp-controller="Usuario" asp-action="EliminarMiCuenta" method="post">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-danger">Sí, eliminar mi cuenta</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+<script>
+    const usuarioRol = '@(User.IsInRole("Admin") ? "Admin" : "Usuario")';
+    const jwt = '@ViewBag.JWT';
+    const refreshToken = '@ViewBag.RefreshToken';
+
+    if (jwt && jwt !== ''){
+        localStorage.setItem("jwt", jwt);
+        localStorage.setItem("refreshToken", refreshToken);
+    }
+</script>
+
+<!--By Abraham Eliseo Ramirez Molina-->

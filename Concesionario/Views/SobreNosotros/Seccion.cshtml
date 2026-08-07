@@ -1,0 +1,29 @@
+﻿@model Concesionario.Models.SobreNosotros
+
+<div class="container mt-5" style="max-width: 700px;">
+    <div class="card shadow-lg border-0 rounded-4 p-4 text-center">
+
+        <div class="mb-3">
+            <i class="bi @ViewBag.Icono fs-1 text-@ViewBag.Color"></i>
+        </div>
+
+        <h2 class="fw-bold text-@ViewBag.Color">
+            @ViewBag.Titulo
+        </h2>
+
+        <hr />
+
+        <p class="fs-5 text-muted">
+            @ViewBag.Contenido
+        </p>
+
+        @if (User.IsInRole("Admin") || User.IsInRole("SuperAdmin"))
+        {
+            <a asp-controller="SobreNosotros"
+               asp-action="Edit"
+               class="btn btn-outline-dark mt-3">
+                Editar contenido
+            </a>
+        }
+    </div>
+</div>

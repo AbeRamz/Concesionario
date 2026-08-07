@@ -1,0 +1,785 @@
+﻿@model IEnumerable<Concesionario.Models.Vehiculo>
+
+<h2 class="mb-4">Vehículos Disponibles</h2>
+
+@{
+    var tipoActual = ViewBag.Tipo as string ?? "";
+}
+
+<!-- BUSCADOR -->
+<div class="mb-4">
+    <input type="text"
+           id="txtBusqueda"
+           class="form-control"
+           placeholder="Buscar por marca o modelo..." />
+</div>
+
+<!--Ocultar Filtros (toggle)-->
+<button id="btnToggleFiltros"
+        class="btn btn-primary"
+        onclick="toggleFiltros()">
+    Ocultar Filtros
+</button>
+
+<!-- Filtros -->
+<div class="card shadow-sm mb-4 border-0">
+    <div id="panelFiltros" class="card-body panel-filtros">
+        <h5 class="card-title fw-bold mb-3">
+            Filtros de búsqueda
+        </h5>
+
+        <div class="row g-4">
+            <!-- Precio minimo -->
+            <div class="col-md-3">
+                <label class="form-label">
+                    Precio Mínimo
+                </label>
+                <input id="filtroPrecioMin" type="number" placeholder="Ej:45000" />
+            </div>
+
+            <!-- Precio Máximo-->
+            <div class="col-md-3">
+                <label class="form-label">
+                    Precio Máximo
+                </label>
+                <input id="filtroPrecioMax" type="number" placeholder="Ej:90000" />
+            </div>
+
+            <!-- Estado -->
+            <div class="col-md-3">
+                <label class="form-label">
+                    Estado
+                </label>
+                <select id="filtroEstado" class="form-select">
+                    <option value="">--Estado--</option>
+                    <option value="nuevo">Nuevo</option>
+                    <option value="seminuevo">Seminuevo</option>
+                </select>
+            </div>
+
+            <!-- Año -->
+            <div class="col-md-3">
+                <label class="form-label">
+                    Año
+                </label>
+                <input id="filtroAño" type="number" placeholder="Ej:2026" />
+            </div>
+        </div>
+
+        <!-- Limpiar filtros -->
+        <div class="text-end mt-3">
+            <button type="button"
+                    class="btn btn-outline-secondary"
+                    onclick="limpiarFiltros()">
+                Limpiar filtros
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Alertas -->
+@if (TempData["msg"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["msg"]
+    </div>
+}
+
+<!-- Indicador de cargas -->
+<div id="loader" style="display:none;" class="text-center mt-3">
+    <div class="spinner-border text-primary"></div>
+    <p>Buscando vehículos...</p>
+</div>
+
+<!-- Caja de Error Visual -->
+
+
+<!-- Notificación de nuevos vehículos -->
+<div id="notificacion"
+     class="notificacion oculto">
+</div>
+
+<!-- CONTENEDOR DINÁMICO -->
+<div class="row" id="contenedorVehiculos">
+
+    @foreach (var v in Model)
+    {
+        <div class="col-md-4 mb-4">
+
+            <div class="card h-100 shadow-sm">
+
+                <img src="@v.ImagenUrl"
+                     class="card-img-top"
+                     style="height:200px; object-fit:cover;"
+                     loading="lazy" /> <!-- Lazy -->
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        @v.Marca @v.Modelo
+
+                        @if (v.Estatus == "Nuevo")
+                        {
+                            <span class="badge bg-success ms-2">
+                                Nuevo
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary ms-2">
+                                Seminuevo
+                            </span>
+                        }
+                    </h5>
+
+                    <p class="card-text">
+                        <b>Tipo:</b> @v.Tipo <br />
+                        <b>Año:</b> @v.Year <br />
+                        <b>Precio:</b> $@v.Precio?.ToString("C")
+                    </p>
+
+                    <a asp-action="Details"
+                       asp-route-id="@v.Id"
+                       class="btn btn-info btn-sm">Ver
+                    </a>
+                
+                    <!-- botones de editar y eliminar solo serán visibles cuando el usuario sea tipo admin -->
+                    @if (User.IsInRole("Admin") || User.IsInRole("SuperAdmin"))
+                    {
+                        <a asp-action="Edit"
+                           asp-route-id="@v.Id"
+                           class="btn btn-warning btn-sm">
+                            Editar
+                        </a>
+
+                        <form asp-controller="Vehiculos"
+                              asp-action="DeleteConfirmed"
+                              method="post"
+                              onsubmit="return confirmarEliminacion();"
+                              style="display:inline;">
+
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden" name="id" value="@v.Id" />
+                            <input type="hidden" name="tipo" value="@v.Tipo" />
+
+                            <button type="submit" class="btn btn-danger btn-sm">
+                                Eliminar
+                            </button>
+                        </form>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Script para programar la busqueda y los filtros -->
+<script>
+     const esAdmin = '@((User.IsInRole("Admin") || User.IsInRole("SuperAdmin")) ? "true" : "false")' === "true";
+     const urlBase = "/api/vehiculos/buscar";
+     const tipoActual = "@tipoActual";
+
+     let controller = null;
+     let cacheVehiculos={};
+     let totalVehiculosActual = 0;
+
+     /* Control de vehiculos mostrados */
+     let idsVehiculosMostrados = new Set();
+
+     /* Loader */
+     function mostrarLoader(){
+         document.getElementById("loader").style.display="block";
+     }
+
+     function ocultarLoader(){
+         document.getElementById("loader").style.display="none";
+     }
+
+     /* Errores */
+     function mostrarError(msg){
+         let box=document.getElementById("errorBox");
+         box.innerText=msg;
+         box.style.display="block"
+     }
+
+     function limpiarError(){
+         document.getElementById("errorBox").style.display="none";
+     }
+
+     /* Debounce */
+     function debounce(fn, delay){
+         let timeout;
+         return (...args)=>{
+             clearTimeout(timeout);
+             timeout=setTimeout(()=>fn(...args),delay);
+         };
+     }
+
+     /* Buscar Vehiculos (Dashboard Dinamico) */
+     idsVehiculosMostrados.clear();
+     async function buscarVehiculos(){
+
+         /* console.Time()*/
+         console.time("BusquedaVehiculos");
+
+         limpiarError();
+
+         const texto=document.getElementById("txtBusqueda")?.value || "";
+         const precioMin=document.getElementById("filtroPrecioMin")?.value || "";
+         const precioMax=document.getElementById("filtroPrecioMax")?.value || "";
+         const estado=document.getElementById("filtroEstado")?.value || "";
+         const año=document.getElementById("filtroAño")?.value || "";
+         const tipoActual = localStorage.getItem("tipo") || "";
+         const marcaActual = new URLSearchParams(window.location.search).get("marca");
+
+         /* Cache */
+         let key= JSON.stringify({
+             texto,
+             tipoActual,
+             marcaActual,
+             precioMin,
+             precioMax,
+             estado,
+             año
+         });
+
+         if(Object.keys(cacheVehiculos).length>50){
+             cacheVehiculos={};
+         }
+
+         if(cacheVehiculos[key]){
+             mostrarResultados(cacheVehiculos[key]);
+             return
+         }
+
+         /* Cancelar Petición anterior */
+         if(controller){
+             controller.abort();
+         }
+         controller=new AbortController();
+
+         try{
+             mostrarLoader();
+
+                let params = new URLSearchParams();
+
+                if (texto) params.append("texto", texto);
+                if (tipoActual) params.append("tipo", tipoActual);
+                if (marcaActual) params.append("marca", marcaActual);
+                if (precioMin) params.append("precioMin", precioMin);
+                if (precioMax) params.append("precioMax", precioMax);
+                if (estado) params.append("estado", estado);
+                if (año) params.append("year", año);
+            
+             console.log("URL FINAL:", `${urlBase}?${params}`);
+             let response = await fetch(`${urlBase}?${params}`,{
+                 signal:controller.signal,
+             });
+
+             console.log("respuesta recibida");
+
+             if(!response.ok){
+                 let errorText=await response.text();
+                 console.error("Error Backend:", errorText);
+                 throw new Error("Error en la petición");
+             }
+
+             let data=await response.json();
+             cacheVehiculos[key]=data;
+             mostrarResultados(data);
+         }
+
+         catch(error){
+             if(error.name=="AbortError") return;
+             mostrarError("Error al buscar vehiculos")
+         }
+
+         finally{
+             if(controller&&!controller.signal.aborted){
+                 ocultarLoader();
+             }
+         }
+
+         console.timeEnd("BusquedaVehiculos");
+     }
+
+     /* Debounce Busqueda */
+     let buscarDebounce=debounce(()=>{
+         buscarVehiculos();
+     }, 500);
+
+     /* Aplicar Filtros */
+     function aplicarFiltros(){
+
+        const filtros = [
+            "txtBusqueda",
+            "filtroPrecioMin",
+            "filtroPrecioMax",
+            "filtroEstado",
+            "filtroAño"
+        ];
+
+        filtros.forEach(id=>{
+            const control=document.getElementById(id);
+            if(control){
+                localStorage.setItem(id,control.value);
+            }
+        });
+
+        buscarVehiculos();
+     }
+
+     //Guardar tipo
+     function guardarTipo(tipo) {
+         localStorage.setItem("tipo", tipo);
+     }
+
+     /* Cargar todos */
+     async function cargarTodos(){
+         try{
+             mostrarLoader();
+                 let token = localStorage.getItem("token");
+
+                 if(!token){
+                     mostrarError("No estás autenticado");
+                     return;
+                 }
+
+                 let response = await fetch(urlBase, {
+                     headers: {
+                        "Authorization": `Bearer ${token}`
+                     }
+                 });
+
+             let vehiculos = await response.json();
+             mostrarResultados(vehiculos);
+         }
+
+         catch{
+             mostrarError("Error cargando vehículos");
+         }
+         finally{
+             ocultarLoader();
+         }
+
+         /* console.timeEnd */
+         console.timeEnd("BusquedaVehiculos");
+     }
+
+     /* Crear Cards */
+    function crearCardVehiculo(v, esNuevo = false){
+
+        const col = document.createElement("div");
+        col.className = esNuevo
+            ? "col-md-4 mb-4 vehiculo-card animacion-scroll nuevo"
+            : "col-md-4 mb-4 vehiculo-card animacion-scroll";
+
+        const card = document.createElement("div");
+        card.className = "card h-100 shadow-sm";
+
+        const img = document.createElement("img");
+        img.src = v.imagenUrl;
+        img.className = "card-img-top";
+        img.style.height = "200px";
+        img.style.objectFit = "cover";
+        img.loading = "lazy";
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+
+        const titulo = document.createElement("h5");
+        titulo.className = "titulo-vehiculo";
+        titulo.textContent = `${v.marca.nombre} ${v.modelo}`;
+
+        const badge = document.createElement("span");
+        badge.classList.add("badge","ms-2");
+
+        if(v.estatus && v.estatus.toLowerCase()==="nuevo"){
+            badge.classList.add("bg-success");
+            badge.textContent="Nuevo";
+        }else{
+            badge.classList.add("bg-secondary");
+            badge.textContent="Seminuevo";
+        }
+
+        titulo.appendChild(badge);
+
+        const etiqueta = document.createElement("div");
+        etiqueta.textContent="Disponible";
+        etiqueta.classList.add("text-end","text-success","fw-bold");
+
+        const info = document.createElement("p");
+        info.innerHTML=`
+            <b>Tipo:</b> ${v.tipo}<br>
+            <b>Año:</b> ${v.year}<br>
+            <b>Precio:</b> $${v.precio}
+        `;
+
+        /* ver */
+        const btnVer=document.createElement("a");
+        btnVer.href=`/Vehiculos/Details/${v.id}`;
+        btnVer.className="btn btn-info btn-sm me-1";
+        btnVer.textContent="Ver";
+
+        body.appendChild(etiqueta);
+        body.appendChild(titulo);
+        body.appendChild(info);
+        body.appendChild(btnVer);
+
+        /* ADMIN */
+        if(esAdmin){
+
+            const btnEditar=document.createElement("a");
+            btnEditar.href=`/Vehiculos/Edit/${v.id}`;
+            btnEditar.className="btn btn-warning btn-sm me-1";
+            btnEditar.textContent="Editar";
+
+            const formDelete=document.createElement("form");
+            formDelete.method="post";
+            formDelete.action="/Vehiculos/DeleteConfirmed";
+            formDelete.style.display="inline";
+
+            formDelete.onsubmit=()=>{
+                return confirm("¿Seguro que deseas eliminar este vehiculo?");
+            };
+
+            const tokenInputOriginal=document.querySelector("input[name='__RequestVerificationToken']");
+            if(tokenInputOriginal){
+                formDelete.appendChild(tokenInputOriginal.cloneNode(true));
+            }
+
+            const inputId=document.createElement("input");
+            inputId.type="hidden";
+            inputId.name="id";
+            inputId.value=v.id;
+
+            const inputTipo=document.createElement("input");
+            inputTipo.type="hidden";
+            inputTipo.name="tipo";
+            inputTipo.value=v.tipo;
+
+            const btnEliminar=document.createElement("button");
+            btnEliminar.type="submit";
+            btnEliminar.className="btn btn-danger btn-sm";
+            btnEliminar.textContent="Eliminar";
+
+            formDelete.appendChild(inputId);
+            formDelete.appendChild(inputTipo);
+            formDelete.appendChild(btnEliminar);
+
+            body.appendChild(btnEditar);
+            body.appendChild(formDelete);
+        
+        }
+
+        card.appendChild(img);
+        card.appendChild(body);
+        col.appendChild(card);
+
+        return col;
+    }
+
+    /* Mostrar Resultados */
+     function mostrarResultados(lista) {
+
+         let nuevos = [];
+
+         lista.forEach(v => {
+             if (!idsVehiculosMostrados.has(String(v.id))) {
+                 nuevos.push(v.id);
+                 idsVehiculosMostrados.add(String(v.id));
+             }
+         });
+
+         console.log("IDs guardados:", idsVehiculosMostrados);
+         console.log("Lista recibida:", lista);
+         console.log("Nuevos calculados:", nuevos);
+
+         if (nuevos.length > 0) {
+             console.log("Nuevos detectados:", nuevos);
+             mostrarNotificacion(nuevos.length);
+         }
+
+         const contenedor = document.getElementById("contenedorVehiculos");
+         /* Reflow */
+         contenedor.replaceChildren();
+
+         const fragment = document.createDocumentFragment();
+
+         lista.forEach(v => {
+             const card = crearCardVehiculo(v,false);
+             fragment.appendChild(card);
+         });
+
+         /* RequestAnimationFrame */
+         requestAnimationFrame(()=>{
+             contenedor.appendChild(fragment);
+             activarAnimacionesScroll();
+         });
+     }
+
+      /* Mostrar Notificación */
+      function mostrarNotificacion(cantidad){
+
+          const noti = document.createElement("div");
+
+          noti.className = "alert alert-success notificacion-nueva";
+          noti.innerText = `${cantidad} vehículo(s) nuevo(s) disponible(s)`;
+          document.body.appendChild(noti);
+
+          setTimeout(()=>{
+              noti.remove();
+          },4000);
+      }
+
+    /* Agregar Vehiculos Nuevos */
+    function agregarVehiculosNuevos(vehiculos){
+
+        const contenedor = document.getElementById("contenedorVehiculos");
+        if(!contenedor) return;
+
+        const fragment = document.createDocumentFragment();
+        let nuevos = 0;
+
+        vehiculos.forEach(v=>{
+
+            if(!idsVehiculosMostrados.has(String(v.id))){
+                idsVehiculosMostrados.add(String(v.id));
+
+                const card = crearCardVehiculo(v,true);
+
+                fragment.appendChild(card);
+                nuevos++;
+            }
+        });
+
+        if(nuevos > 0){
+
+            requestAnimationFrame(()=>{
+                contenedor.prepend(fragment);
+                activarAnimacionesScroll();
+            });
+
+            mostrarNotificacion(nuevos);
+        }
+    }
+
+     /* Recuperar filtros */
+     document.addEventListener("DOMContentLoaded", function(){
+
+        iniciarObserver();
+
+        const filtros = [
+            "txtBusqueda",
+            "filtroPrecioMin",
+            "filtroPrecioMax",
+            "filtroEstado",
+            "filtroAño"
+        ];
+
+         filtros.forEach(id=>{
+             const control = document.getElementById(id);
+             const valor = localStorage.getItem(id);
+
+             if(control && valor){
+                 control.value = valor;
+             }
+         });
+
+       /* Guardar y filtrar */
+        filtros.forEach(id => {
+            const control = document.getElementById(id);
+
+            if (control){
+                control.addEventListener("change", aplicarFiltros);
+                control.addEventListener("input", aplicarFiltros);
+            }
+        });
+
+        /* Registrar vehiculos que ya existen */
+        document.querySelectorAll("#contenedorVehiculos .col-md-4")
+        .forEach(card=>{
+            const link = card.querySelector("a[href*='Details']");
+            if(link){
+                const id = link.href.split("/").pop();
+                idsVehiculosMostrados.add(id);
+            }
+        });
+     });
+
+     /* funcion btn limpiar filtro */
+     function limpiarFiltros(){
+         const filtros = [
+             "txtBusqueda",
+             "filtroPrecioMin",
+             "filtroPrecioMax",
+             "filtroEstado",
+             "filtroAño"
+         ];
+
+         /* Limpiar Inputs */
+         filtros.forEach(id => {
+             const control = document.getElementById(id);
+             if(control){
+                 control.value = "";
+             }
+         });
+
+         /* Limpiar localStorage */
+         filtros.forEach(id=>{
+             localStorage.removeItem(id);
+         });
+
+         aplicarFiltros();
+     }
+
+     /* Carga Inicial */
+    window.addEventListener("load",function(){
+        
+        const paramsUrl = new URLSearchParams(window.location.search);
+        const marcaActual = paramsUrl.get("marca");
+
+        if(
+            (tipoActual && tipoActual !== "") ||
+            (marcaActual && marcaActual !== "")
+        ){
+            aplicarFiltros();
+        }
+        else{
+            cargarTodos();
+        }
+
+        iniciarPollingVehiculos();
+    });
+
+    /* Toggle */
+    function toggleFiltros() {
+        let panel = document.getElementById("panelFiltros");
+        console.log("Toggle ejecutado");
+        panel.classList.toggle("oculto");
+    }
+
+    /* IniciarObserver */
+    let observer = null;
+    function iniciarObserver(){
+        observer=new IntersectionObserver((entries)=>{
+            entries.forEach(entry=>{
+                if(entry.isIntersecting){
+                   entry.target.classList.add("animacion-visible");
+                   observer.unobserve(entry.target);
+                }
+            });
+        },{
+            threshold:0.2
+        });
+    }
+
+     /* Animaciones Scroll */
+    function activarAnimacionesScroll(){
+        if(!observer) return;
+        const elementos=document.querySelectorAll(".animacion-scroll");
+        elementos.forEach(el=>observer.observe(el));
+    }
+
+     /* parallax con mouse */
+     document.addEventListener("mousemove", (e)=>{
+         let x=e.clientX/50;
+         let y=e.clientY/50;
+
+         document.querySelectorAll(".card")
+         .forEach(card=>{
+             card.style.transform=
+             `translate(${x}px,${y}px)`;
+         });
+     });
+
+     /* Botones magnéticos */
+     document.querySelectorAll("button")
+     .forEach(btn=>{
+         btn.classList.add("boton-magnetico");
+         btn.addEventListener("mousemove",(e)=>{
+             let rect=btn.getBoundingClientRect();
+             let x=e.clientX-rect.left-rect.width/2;
+             let y=e.clientY-rect.top-rect.height/2;
+
+             btn.style.transform=
+             `translate(${x*0.2}px,${y*0.2}px)`;
+         });
+
+         btn.addEventListener("mouseleave",()=>{
+         btn.style.transform="translate(0px,0px)";
+         });
+     });
+
+    /* Iniciar Polling */
+    let pollingInterval = null;
+    async function iniciarPollingVehiculos(){
+        setInterval(async ()=>{
+            try{
+                let token = localStorage.getItem("token");
+                if(!token) return;
+                let response = await fetch(urlBase, {
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    }
+                });
+
+                if(!response.ok) return;
+
+                let data = await response.json();
+                agregarVehiculosNuevos(data);
+
+            }catch(e){
+                console.log("Polling error",e);
+            }
+       },8000);
+    }
+</script>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const botonToggle = document.getElementById("btnToggleFiltros");
+
+            if (botonToggle) {
+                botonToggle.addEventListener("click", toggleFiltros);
+            }
+
+            function throttle(fn, delay){
+                let lastCall = 0;
+
+                return (...args)=>{
+                    const now = new Date().getTime();
+
+                    if(now - lastCall >= delay){
+                        lastCall = now;
+                        fn(...args);
+                    }
+                };
+            }
+
+            const scrollOptimizado = throttle(activarAnimacionesScroll, 200);
+            window.addEventListener("scroll", scrollOptimizado);
+        });
+
+        console.log("SCRIPT CARGADO");
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+             const tipo = localStorage.getItem("tipo") || "";
+             console.log("Tipo:", tipo);
+
+
+             fetch(`/api/vehiculos/buscar?tipo=${tipo}`)
+                 .then(res => res.json())
+                 .then(data => {
+                     console.log("Datos:", data);
+                 })
+                 .catch(err => console.error("Error:", err));
+
+         });
+    </script>
+}
+

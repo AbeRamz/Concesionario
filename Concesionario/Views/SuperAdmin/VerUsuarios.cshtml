@@ -1,0 +1,73 @@
+﻿@model IEnumerable<Concesionario.Models.Usuario>
+
+<h2>Administrar Usuarios</h2>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Nombre</th>
+            <th>Email</th>
+            <th>Rol</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.Name</td>
+                <td>@user.Email</td>
+                <td>
+                    <span class="badge bg-@(user.Rol == "Admin" ? "warning" : user.Rol == "SuperAdmin" ? "danger" : "secondary")">
+                        @user.Rol
+                    </span>
+                </td>
+
+                <td>
+                    @if (user.Rol != "SuperAdmin")
+                    {
+                        <div class="d-flex gap-2">
+
+                            <!-- Cambiar Rol -->
+                            <form asp-action="CambiarRol" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@user.Id" />
+
+                                @if (user.Rol == "Usuario")
+                                {
+                                    <input type="hidden" name="nuevoRol" value="Admin" />
+                                    <button class="btn btn-warning btn-sm">
+                                        Hacer Admin
+                                    </button>
+                                }
+                                else if (user.Rol == "Admin")
+                                {
+                                    <input type="hidden" name="nuevoRol" value="Usuario" />
+                                    <button class="btn btn-secondary btn-sm">
+                                        Quitar Admin
+                                    </button>
+                                }
+                            </form>
+
+                            <!-- Eliminar -->
+                            <form asp-action="EliminarUsuario" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@user.Id" />
+                                <button class="btn btn-danger btn-sm"
+                                        onclick="return confirm('¿Seguro que deseas eliminar este usuario?');">
+                                    Eliminar
+                                </button>
+                            </form>
+
+                        </div>
+                    }
+                    else
+                    {
+                        <span class="text-danger">Protegido</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

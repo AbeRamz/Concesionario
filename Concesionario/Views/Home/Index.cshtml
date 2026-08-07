@@ -1,0 +1,176 @@
+﻿@model Concesionario.Models.ViewModels.HomeViewModel
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="text-center mb-5">
+    <h1 class="display-5 fw-bold">Bienvenido al Concesionario</h1>
+    <p class="lead">
+        Explora nuestro catálogo de vehículos por tipo
+    </p>
+</div>
+
+<p>Usuario: @User.Identity?.Name</p>
+<p>Autenticado: @User.Identity?.IsAuthenticated</p>
+<p>Rol Admin: @User.IsInRole("Admin")</p>
+
+@if (TempData["msg"] != null)
+{
+    <div class="alert alert-info">
+        @TempData["msg"]
+    </div>
+}
+
+@if (TempData["Savemsg"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Savemsg"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<!-- Crear nuevo tipo Msg-->
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8">
+
+            <!-- Carousel -->
+            <div class="carousel-container">
+                <div class="carousel">
+
+                    @foreach (var item in Model.CarruselItems)
+                    {
+                        <div class="slide text-center">
+                            <img src="@item.ImagenUrl"
+                                 class="d-block w-100 rounded shadow" />
+
+                            @if (User.IsInRole("Admin") || (User.IsInRole("SuperAdmin")))
+                            {
+                                <form asp-controller="Carrusel"
+                                      asp-action="Delete"
+                                      method="post"
+                                      class="mt-2">
+
+                                    <input type="hidden" name="id" value="@item.Id" />
+
+                                    <button type="submit"
+                                            class="btn btn-danger btn-sm"
+                                            onclick="return confirm('¿Eliminar esta imagen?')">
+                                        Eliminar
+                                    </button>
+                                </form>
+                            }
+                        </div>
+                    }
+                </div>
+
+                <button class="carousel-btn prev">
+                    <
+                </button>
+                <button class="carousel-btn next">
+                    >
+                </button>
+
+                <div class="carousel-indicators"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Botones Admin -->
+@if (User.IsInRole("Admin") || (User.IsInRole("SuperAdmin")))
+{
+    <a asp-controller="Vehiculos"
+    asp-action="Create"
+    class="btn btn-success mb-4">
+        + Agregar Vehículo
+    </a>
+    <div class="text-center mb-3">
+        <a asp-controller="Carrusel" asp-action="Create"
+        class="btn btn-dark">
+            Administrar Carrusel
+        </a>
+    </div>
+
+    <div class="text-center mt-4">
+        <a asp-controller="TiposVehiculo"
+           asp-action="Create"
+           class="btn btn-primary">
+            + Crear Tipo de Vehículo
+        </a>
+    </div>
+}
+
+<!-- Cards -->
+<div class="row g-4 mt-4">
+
+    @foreach (var tipo in Model.TiposVehiculos)
+    {
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+
+                <img src="@tipo.ImagenUrl"
+                     class="card-img-top"
+                     style="height:200px; object-fit:cover;"
+                     alt="@tipo.Nombre">
+
+                <div class="card-body text-center">
+
+                    <h5 class="card-title">
+                        @tipo.Nombre
+                    </h5>
+
+                    <p class="card-text">
+                        @tipo.Descripcion
+                    </p>
+
+                    <a href="/Vehiculos"
+                       class="btn btn-dark"
+                       onclick="guardarTipo('@tipo.Nombre')">
+
+                        Ver @tipo.Nombre
+                    </a>
+
+                    @if (User.IsInRole("Admin") || User.IsInRole("SuperAdmin"))
+                    {
+                        <form asp-controller="TiposVehiculo"
+                              asp-action="Delete"
+                              method="post"
+                              class="mt-2">
+
+                            <input type="hidden" name="id" value="@tipo.Id" />
+
+                            <button type="submit"
+                                    class="btn btn-danger btn-sm"
+                                    onclick="return confirm('¿Eliminar este tipo de vehículo?')">
+                                Eliminar
+                            </button>
+                        </form>
+
+                        <a asp-controller="TiposVehiculo"
+                           asp-action="Edit"
+                           asp-route-id="@tipo.Id"
+                           class="btn btn-warning btn-sm mt-2">
+                            Editar
+                        </a>
+                    }
+
+                </div>
+            </div>
+        </div>
+    }
+</div>
+

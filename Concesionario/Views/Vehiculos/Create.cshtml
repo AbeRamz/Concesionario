@@ -1,0 +1,65 @@
+﻿@model Concesionario.Models.Vehiculo
+
+<h2>Agregar Vehículo</h2>
+
+<form asp-action="Create" method="post"
+      enctype="multipart/form-data">
+
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="form-group">
+        <label>Imagen</label>
+        <input asp-for="ImagenFile" type="file" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Marca</label>
+        <span asp-validation-for="MarcaId" class="text-danger"></span>
+        <select asp-for="MarcaId" asp-items="ViewBag.Marcas" class="form-control">
+            <option value="">-- Selecciona una marca --</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Modelo</label>
+        <input asp-for="Modelo" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Tipo</label>
+        <input asp-for="Tipo" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Año</label>
+        <input asp-for="Year" type="number" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Estatus</label>
+        <select asp-for="Estatus" class="form-control">
+            <option value="Nuevo">Nuevo</option>
+            <option value="Seminuevo">Seminuevo</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Precio</label>
+        <input asp-for="Precio" type="number" step="0.01"
+               class="form-control" />
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-primary">
+        Guardar
+    </button>
+
+    <a asp-controller="Home" 
+       asp-action="Index"
+       class="btn btn-secondary">
+        Cancelar
+    </a>
+</form>

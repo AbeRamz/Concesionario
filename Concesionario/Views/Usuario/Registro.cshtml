@@ -1,0 +1,213 @@
+﻿@model Usuario
+
+@{
+    var siteKey = "6LcOpBotAAAAADkUN4yi9ubYxJTuDB2fLkvzn4JS";
+}
+
+<div class="container vh-100 d-flex justify-content-center align-items-center">
+    <div class="card shadow-lg p-4" style="width:450px; border-radius:20px;">
+
+        <div class="text-center mb-4">
+            <h3 class="fw-bold">Crear Cuenta</h3>
+            <p class="text-muted">Registro de usuario</p>
+        </div>
+
+        <form asp-controller="Usuario" asp-action="Registro" method="post" id="formRegistro">
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+            <div class="mb-3">
+                <label class="form-label">Usuario</label>
+                <input asp-for="Name" class="form-control" required />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input asp-for="Email" type="email" class="form-control" required />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Teléfono</label>
+                <input asp-for="Telefono" class="form-control" required />
+                <span asp-validation-for="Telefono" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Contraseña</label>
+                <input asp-for="Contraseña" type="password" class="form-control" required id="inputPassword" />
+                <span asp-validation-for="Contraseña" class="text-danger"></span>
+                <!-- Indicador visual de requisitos -->
+                <ul class="list-unstyled mt-2 small">
+                    <li id="req-length" class="text-danger">Mínimo 8 caracteres</li>
+                    <li id="req-upper" class="text-danger">Al menos una mayúscula</li>
+                    <li id="req-lower" class="text-danger">Al menos una minúscula</li>
+                    <li id="req-special" class="text-danger">Al menos un carácter especial</li>
+                   <!-- <li id="req-digit" class="text-danger">Al menos un número</li> -->
+                    <li id="req-numseq" class="text-danger">Sin números consecutivos (ej: 123)</li>
+                    <li id="req-letseq" class="text-danger">Sin letras consecutivas (ej: abc)</li>
+                </ul>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Confirmar Contraseña</label>
+                <input type="password" name="ConfirmarContraseña" class="form-control" required />
+                <span class="text-danger" id="errorConfirm"></span>
+            </div>
+
+            <!-- Google reCAPTCHA v2 -->
+            <div class="mb-3">
+                <div class="g-recaptcha" data-sitekey="@siteKey"></div>
+                <span class="text-danger" id="errorCaptcha"></span>
+            </div>
+
+            <!-- Aviso de Privacidad -->
+            <div class="mb-3">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="aceptaPrivacidad" required />
+                    <label class="form-check-label" for="aceptaPrivacidad">
+                        He leído y acepto el
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#modalPrivacidad">
+                            Aviso de Privacidad
+                        </a>
+                    </label>
+                    <div class="invalid-feedback">Debes aceptar el aviso de privacidad.</div>
+                </div>
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-success">Registrarse</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Aviso de Privacidad -->
+<div class="modal fade" id="modalPrivacidad" tabindex="-1" aria-labelledby="modalPrivacidadLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="modalPrivacidadLabel">Aviso de Privacidad</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+
+                <p><strong>Responsable:</strong> Concesionario de Vehículos — Abraham Eliseo Ramírez Molina</p>
+                <p><strong>Domicilio:</strong> Aguascalientes, México</p>
+                <p><strong>Correo de contacto:</strong> abesin2345@gmail.com</p>
+
+                <hr />
+
+                <h6 class="fw-bold">¿Qué datos recopilamos?</h6>
+                <ul>
+                    <li>Nombre de usuario</li>
+                    <li>Correo electrónico</li>
+                    <li>Número de teléfono</li>
+                    <li>Contraseña (almacenada de forma cifrada)</li>
+                </ul>
+
+                <h6 class="fw-bold">¿Para qué usamos tus datos?</h6>
+                <ul>
+                    <li>Crear y gestionar tu cuenta de acceso al sistema</li>
+                    <li>Permitirte consultar y administrar el catálogo de vehículos</li>
+                    <li>Enviarte notificaciones relacionadas con tu cuenta (como el código de verificación MFA)</li>
+                    <li>Garantizar la seguridad del sistema mediante auditoría de accesos</li>
+                </ul>
+
+                <h6 class="fw-bold">¿Con quién compartimos tus datos?</h6>
+                <p>Tus datos personales <strong>no serán compartidos</strong> con terceros, salvo que sea requerido por autoridad competente conforme a la ley.</p>
+
+                <h6 class="fw-bold">Derechos ARCO</h6>
+                <p>De acuerdo con la Ley Federal de Protección de Datos Personales en Posesión de los Particulares, tienes derecho a:</p>
+                <ul>
+                    <li><strong>Acceso:</strong> conocer qué datos tenemos sobre ti.</li>
+                    <li><strong>Rectificación:</strong> corregir tus datos si son incorrectos.</li>
+                    <li><strong>Cancelación:</strong> solicitar la eliminación de tus datos.</li>
+                    <li><strong>Oposición:</strong> oponerte al tratamiento de tus datos.</li>
+                </ul>
+                <p>Para ejercer tus derechos ARCO puedes contactarnos al correo: <strong>abesin2345@gmail.com</strong></p>
+
+                <h6 class="fw-bold">Seguridad</h6>
+                <p>Implementamos medidas técnicas de seguridad como cifrado de contraseñas, conexión HTTPS, control de acceso por roles y auditoría de acciones para proteger tu información.</p>
+
+                <h6 class="fw-bold">Cambios al aviso de privacidad</h6>
+                <p>Cualquier modificación a este aviso será notificada a través del sistema. El uso continuo del sistema implica la aceptación de dichos cambios.</p>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-success" data-bs-dismiss="modal">Entendido</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+<script>
+    const input = document.getElementById("inputPassword");
+
+    function tieneConsecutivosNums(p) {
+        for (let i = 0; i < p.length - 2; i++) {
+            if (/\d/.test(p[i]) && /\d/.test(p[i+1]) && /\d/.test(p[i+2])) {
+                if (parseInt(p[i+1]) === parseInt(p[i]) + 1 &&
+                    parseInt(p[i+2]) === parseInt(p[i+1]) + 1) return true;
+            }
+        }
+        return false;
+    }
+
+    function tieneConsecutivasLetras(p) {
+        const lower = p.toLowerCase();
+        for (let i = 0; i < lower.length - 2; i++) {
+            if (/[a-z]/.test(lower[i]) && /[a-z]/.test(lower[i+1]) && /[a-z]/.test(lower[i+2])) {
+                if (lower.charCodeAt(i+1) === lower.charCodeAt(i) + 1 &&
+                    lower.charCodeAt(i+2) === lower.charCodeAt(i+1) + 1) return true;
+            }
+        }
+        return false;
+    }
+
+    function setReq(id, ok, texto) {
+        const el = document.getElementById(id);
+        el.className = ok ? "text-success" : "text-danger";
+        el.textContent = (ok ? "✓ " : "✗ ") + texto;
+    }
+
+    input.addEventListener("input", function () {
+        const p = this.value;
+        setReq("req-length",  p.length >= 8,              "Mínimo 8 caracteres");
+        setReq("req-upper",   /[A-Z]/.test(p),            "Al menos una mayúscula");
+        setReq("req-lower",   /[a-z]/.test(p),            "Al menos una minúscula");
+        setReq("req-special", /[^a-zA-Z0-9]/.test(p),    "Al menos un carácter especial");
+        setReq("req-digit", /[0-9]/.test(p), "Al menos un número");
+        setReq("req-numseq",  !tieneConsecutivosNums(p),  "Sin números consecutivos (ej: 123)");
+        setReq("req-letseq",  !tieneConsecutivasLetras(p),"Sin letras consecutivas (ej: abc)");
+    });
+        
+        // Checkbox Aviso de Privacidad
+        document.getElementById("formRegistro").addEventListener("submit", function (e) {
+        const acepta = document.getElementById("aceptaPrivacidad").checked;
+        if (!acepta) {
+            document.getElementById("aceptaPrivacidad").classList.add("is-invalid");
+            e.preventDefault();
+            return;
+        } else {
+            document.getElementById("aceptaPrivacidad").classList.remove("is-invalid");
+        }
+
+        // Validación reCAPTCHA
+        if (typeof grecaptcha === "undefined") {
+            document.getElementById("errorCaptcha").innerText = "El CAPTCHA aún no ha cargado, intenta de nuevo.";
+            e.preventDefault();
+            return;
+        }
+        const captchaVal = grecaptcha.getResponse();
+        if (!captchaVal) {
+            document.getElementById("errorCaptcha").innerText = "Por favor completa el CAPTCHA.";
+            e.preventDefault();
+        } else {
+            document.getElementById("errorCaptcha").innerText = "";
+        }
+    });
+
+</script>

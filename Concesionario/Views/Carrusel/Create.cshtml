@@ -1,0 +1,34 @@
+﻿@model Concesionario.Models.CarruselItem
+
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+
+    <div class="mb-3">
+        <label class="form-label">Seleccionar Imagen</label>
+        <input type="file" name="imagenArchivo" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Título</label>
+        <input asp-for="Titulo" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Descripción</label>
+        <textarea asp-for="Descripción" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Orden</label>
+        <input asp-for="Orden" class="form-control" type="number" />
+    </div>
+
+    <div class="form-check mb-3">
+        <input asp-for="Activo" class="form-check-input" checked />
+        <label class="form-check-label">Activo</label>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Guardar
+    </button>
+
+</form>
