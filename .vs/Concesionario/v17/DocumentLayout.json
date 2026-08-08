@@ -1,0 +1,105 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|c:\\users\\famra\\source\\repos\\concesionario\\concesionario\\concesionario\\controllers\\usuariocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|solutionrelative:concesionario\\controllers\\usuariocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|c:\\users\\famra\\source\\repos\\concesionario\\concesionario\\concesionario\\views\\usuario\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|solutionrelative:concesionario\\views\\usuario\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|c:\\users\\famra\\source\\repos\\concesionario\\concesionario\\concesionario\\views\\usuario\\restablecerpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|solutionrelative:concesionario\\views\\usuario\\restablecerpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|c:\\users\\famra\\source\\repos\\concesionario\\concesionario\\concesionario\\views\\usuario\\recuperarpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|solutionrelative:concesionario\\views\\usuario\\recuperarpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|c:\\users\\famra\\source\\repos\\concesionario\\concesionario\\concesionario\\models\\usuario.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|solutionrelative:concesionario\\models\\usuario.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Views\\Usuario\\Login.cshtml",
+              "RelativeDocumentMoniker": "Concesionario\\Views\\Usuario\\Login.cshtml",
+              "ToolTip": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Views\\Usuario\\Login.cshtml",
+              "RelativeToolTip": "Concesionario\\Views\\Usuario\\Login.cshtml",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAEIAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-08-08T02:20:35.761Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "RestablecerPassword.cshtml",
+              "DocumentMoniker": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Views\\Usuario\\RestablecerPassword.cshtml",
+              "RelativeDocumentMoniker": "Concesionario\\Views\\Usuario\\RestablecerPassword.cshtml",
+              "ToolTip": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Views\\Usuario\\RestablecerPassword.cshtml",
+              "RelativeToolTip": "Concesionario\\Views\\Usuario\\RestablecerPassword.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACQAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-08-08T02:20:20.424Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "RecuperarPassword.cshtml",
+              "DocumentMoniker": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Views\\Usuario\\RecuperarPassword.cshtml",
+              "RelativeDocumentMoniker": "Concesionario\\Views\\Usuario\\RecuperarPassword.cshtml",
+              "ToolTip": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Views\\Usuario\\RecuperarPassword.cshtml",
+              "RelativeToolTip": "Concesionario\\Views\\Usuario\\RecuperarPassword.cshtml",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAACQAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-08-08T02:19:05.444Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "UsuarioController.cs",
+              "DocumentMoniker": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Controllers\\UsuarioController.cs",
+              "RelativeDocumentMoniker": "Concesionario\\Controllers\\UsuarioController.cs",
+              "ToolTip": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Controllers\\UsuarioController.cs",
+              "RelativeToolTip": "Concesionario\\Controllers\\UsuarioController.cs",
+              "ViewState": "AgIAAFwBAAAAAAAAAAAmwHUBAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-08T01:45:07.718Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Usuario.cs",
+              "DocumentMoniker": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Models\\Usuario.cs",
+              "RelativeDocumentMoniker": "Concesionario\\Models\\Usuario.cs",
+              "ToolTip": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Models\\Usuario.cs",
+              "RelativeToolTip": "Concesionario\\Models\\Usuario.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAAwCIAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-08T01:39:43.829Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

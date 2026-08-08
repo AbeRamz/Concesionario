@@ -278,6 +278,9 @@ namespace Concesionario.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("EmailConfirmado")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("MFA_Activo")
                         .HasColumnType("bit");
 
@@ -297,6 +300,15 @@ namespace Concesionario.Migrations
 
                     b.Property<string>("Telefono")
                         .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("TokenConfirmacion")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("TokenRecuperacionExpira")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("TokenRecuperación")
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");

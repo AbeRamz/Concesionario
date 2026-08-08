@@ -28,5 +28,11 @@ namespace Concesionario.Models
         public bool MFA_Activo { get; set; } = false;
 
         public ICollection<SesionUsuario>? Sesiones { get; set; }
+
+        //Recuperar Contraseña
+        public bool EmailConfirmado { get; set; } = false;
+        public string? TokenConfirmacion { get; set; }
+        public string? TokenRecuperación { get; set; }
+        public DateTime? TokenRecuperacionExpira { get; set; }
     }
 }

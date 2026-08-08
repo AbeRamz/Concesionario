@@ -54,7 +54,6 @@ public class UsuarioController : Controller
     {
         // Leer el token directamente del form
         var gRecaptchaResponse = Request.Form["g-recaptcha-response"].ToString();
-        Console.WriteLine("TOKEN: " + gRecaptchaResponse);
 
         // Validar reCAPTCHA con Google
         var secretKey = _configuration["ReCaptcha:SecretKey"];
@@ -70,43 +69,48 @@ public class UsuarioController : Controller
             ModelState.AddModelError("", "Por favor completa el CAPTCHA correctamente.");
 
         var email = model.Email?.Trim().ToLower();
-
         if (_context.Usuarios.Any(u => u.Email == email))
-        {
             ModelState.AddModelError("Email", "El correo ya existe");
-        }
 
         model.Email = email;
 
         if (model.Contraseña != ConfirmarContraseña)
-        {
             ModelState.AddModelError("", "Las contraseñas no coinciden");
-        }
-
-        foreach (var error in ModelState)
-        {
-            foreach (var subError in error.Value.Errors)
-            {
-                Console.WriteLine($"Campo: {error.Key} - Error: {subError.ErrorMessage}");
-            }
-        }
 
         if (ModelState.IsValid)
         {
             model.Rol = "Usuario";
-
             var hasher = new PasswordHasher<Usuario>();
             model.Contraseña = hasher.HashPassword(model, model.Contraseña);
 
-            _context.Usuarios.Add(model);
-            _context.SaveChanges();
+            // Generar token de confirmación
+            model.EmailConfirmado = false;
+            model.TokenConfirmacion = Guid.NewGuid().ToString();
 
-            TempData["msg"] = "Usuario Registrado Correctamente";
+            _context.Usuarios.Add(model);
+            await _context.SaveChangesAsync();
+
+            // Enviar correo de confirmación
+            var link = Url.Action("ConfirmarEmail", "Usuario",
+                new { token = model.TokenConfirmacion },
+                Request.Scheme);
+
+            _emailService.EnviarCorreo(
+                model.Email,
+                "Confirma tu cuenta - Concesionario",
+                $"Hola <strong>{model.Name}</strong>, gracias por registrarte.<br><br>" +
+                $"Da clic en el siguiente enlace para activar tu cuenta:<br>" +
+                $"<a href='{link}'>Confirmar mi cuenta</a><br><br>" +
+                $"Si no creaste esta cuenta, ignora este correo."
+            );
+
+            TempData["msg"] = "Registro exitoso. Revisa tu correo para activar tu cuenta.";
             return RedirectToAction("Login");
         }
 
         return View(model);
     }
+
     // Login
     public IActionResult Login()
     {
@@ -115,7 +119,7 @@ public class UsuarioController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task <IActionResult>Login(string email, string contraseña)
+    public async Task <IActionResult> Login (string email, string contraseña)
     {
         Console.WriteLine("LOGIN EJECUTADO");
         Console.WriteLine("TOGGLE MFA EJECUTADO");
@@ -170,6 +174,13 @@ public class UsuarioController : Controller
             intentosLogin[ip] = dataFallos;
 
             ViewBag.Error = $"Credenciales incorrectas. Intento {dataFallos.intentos}/3";
+            return View();
+        }
+
+        //Validación de email confirmado
+        if (!user.EmailConfirmado)
+        {
+            ViewBag.Error = "Debes confirmar tu correo antes de iniciar sesión.";
             return View();
         }
 
@@ -262,6 +273,118 @@ public class UsuarioController : Controller
 
         intentosLogin.Remove(ip);
         return RedirectToAction("Index", "Home");
+    }
+
+    //Confirmar Email
+    public async Task<IActionResult> ConfirmarEmail(string token)
+    {
+        var usuario = await _context.Usuarios.FirstOrDefaultAsync(u => u.TokenConfirmacion == token);
+
+        if (usuario == null)
+        {
+            TempData["Error"] = "Token de confirmación inválido o expirado.";
+            return RedirectToAction("Login");
+        }
+
+        usuario.EmailConfirmado = true;
+        usuario.TokenConfirmacion = null;
+        await _context.SaveChangesAsync();
+
+        TempData["msg"] = "¡Cuenta activada correctamente! Ya puedes iniciar sesión.";
+        return RedirectToAction("Login");
+    }
+
+    // Recuperar contraseña - GET
+    public IActionResult RecuperarPassword()
+    {
+        return View();
+    }
+
+    // Recuperar contraseña - POST
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> RecuperarPassword(string email)
+    {
+        var usuario = await _context.Usuarios.FirstOrDefaultAsync(u => u.Email == email);
+
+        if (usuario == null)
+        {
+            ViewBag.Error = "No existe una cuenta con ese correo.";
+            return View();
+        }
+
+        // Generar token de recuperación válido por 1 hora
+        usuario.TokenRecuperación = Guid.NewGuid().ToString();
+        usuario.TokenRecuperacionExpira = DateTime.Now.AddHours(1);
+        await _context.SaveChangesAsync();
+
+        var link = Url.Action("RestablecerPassword", "Usuario",
+            new { token = usuario.TokenRecuperación },
+            Request.Scheme);
+
+        _emailService.EnviarCorreo(
+            usuario.Email,
+            "Recuperación de contraseña - Concesionario",
+            $"Hola <strong>{usuario.Name}</strong>.<br><br>" +
+            $"Recibimos una solicitud para restablecer tu contraseña.<br>" +
+            $"Da clic en el siguiente enlace para continuar:<br>" +
+            $"<a href='{link}'>Restablecer mi contraseña</a><br><br>" +
+            $"Este enlace expira en 1 hora.<br>" +
+            $"Si no solicitaste esto, ignora este correo."
+        );
+
+        ViewBag.Msg = "Te enviamos un correo con las instrucciones para restablecer tu contraseña.";
+        return View();
+    }
+
+    // Restablecer contraseña - GET
+    public async Task<IActionResult> RestablecerPassword(string token)
+    {
+        var usuario = await _context.Usuarios.FirstOrDefaultAsync(u =>
+            u.TokenRecuperación == token &&
+            u.TokenRecuperacionExpira > DateTime.Now);
+
+        if (usuario == null)
+        {
+            TempData["Error"] = "El enlace ha expirado o es inválido.";
+            return RedirectToAction("Login");
+        }
+
+        ViewBag.Token = token;
+        return View();
+    }
+
+    // Restablecer contraseña - POST
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> RestablecerPassword(string token, string nuevaPassword, string confirmarPassword)
+    {
+        if (nuevaPassword != confirmarPassword)
+        {
+            ViewBag.Error = "Las contraseñas no coinciden.";
+            ViewBag.Token = token;
+            return View();
+        }
+
+        var usuario = await _context.Usuarios.FirstOrDefaultAsync(u =>
+            u.TokenRecuperación == token &&
+            u.TokenRecuperacionExpira > DateTime.Now);
+
+        if (usuario == null)
+        {
+            TempData["Error"] = "El enlace ha expirado o es inválido.";
+            return RedirectToAction("Login");
+        }
+
+        var hasher = new PasswordHasher<Usuario>();
+        usuario.Contraseña = hasher.HashPassword(usuario, nuevaPassword);
+        usuario.EmailConfirmado = true;
+        usuario.TokenRecuperación = null;
+        usuario.TokenRecuperacionExpira = null;
+        await _context.SaveChangesAsync();
+
+        TempData["msg"] = "Contraseña restablecida correctamente. Ya puedes iniciar sesión.";
+        return RedirectToAction("Login");
     }
 
     //Otp
