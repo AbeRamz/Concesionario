@@ -21,6 +21,7 @@ namespace Concesionario.Data
         public DbSet<MFARequest> MFARequests { get; set; }
         public DbSet<Auditoria> Auditorias { get; set; }
         public DbSet<SobreNosotros> SobreNosotros { get; set; }
+        public DbSet<Color> Colores {  get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

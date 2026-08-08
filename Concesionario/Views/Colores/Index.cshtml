@@ -1,0 +1,60 @@
+﻿@model IEnumerable<Concesionario.Models.Color>
+
+@{
+    ViewData["Title"] = "Catálogo de Colores";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold">Catálogo de Colores</h3>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Agregar Color
+        </a>
+    </div>
+
+    @if (TempData["msg"] != null)
+    {
+        <div class="alert alert-success">@TempData["msg"]</div>
+    }
+
+    <div class="card shadow">
+        <div class="card-body">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Color</th>
+                        <th>Nombre</th>
+                        <th>Código Hex</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var color in Model)
+                    {
+                        <tr>
+                            <td>@color.Id</td>
+                            <td>
+                                <div style="width:30px; height:30px; border-radius:50%; background-color:@color.CodigoHex; border:1px solid #ccc;"></div>
+                            </td>
+                            <td>@color.Nombre</td>
+                            <td>@color.CodigoHex</td>
+                            <td>
+                                <a asp-action="Edit" asp-route-id="@color.Id" class="btn btn-sm btn-warning">
+                                    <i class="bi bi-pencil"></i> Editar
+                                </a>
+                                <form asp-action="Delete" asp-route-id="@color.Id" method="post" class="d-inline"
+                                      onsubmit="return confirm('¿Eliminar este color?')">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-danger">
+                                        <i class="bi bi-trash"></i> Eliminar
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

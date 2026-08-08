@@ -1,0 +1,49 @@
+﻿@model Concesionario.Models.Color
+
+@{
+    ViewData["Title"] = "Agregar Color";
+}
+
+<div class="container py-4">
+    <div class="card shadow p-4" style="max-width:500px; margin:auto; border-radius:20px;">
+        <h4 class="fw-bold mb-4">Agregar Color</h4>
+
+        <form asp-action="Create" method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="mb-3">
+                <label class="form-label">Nombre del color</label>
+                <input asp-for="Nombre" class="form-control" />
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Código Hex</label>
+                <div class="input-group">
+                    <input asp-for="CodigoHex" type="color" class="form-control form-control-color" />
+                    <input type="text" id="hexText" class="form-control" placeholder="#000000" />
+                </div>
+            </div>
+
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-primary">Guardar</button>
+                <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    const colorPicker = document.getElementById('CodigoHex');
+    const hexText = document.getElementById('hexText');
+
+    colorPicker.addEventListener('input', function () {
+        hexText.value = this.value;
+    });
+
+    hexText.addEventListener('input', function () {
+        if (/^#[0-9A-Fa-f]{6}$/.test(this.value)) {
+            colorPicker.value = this.value;
+        }
+    });
+</script>
