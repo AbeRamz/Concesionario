@@ -22,9 +22,6 @@ namespace Concesionario.Models
             if (!password.Any(char.IsLower))
                 return new ValidationResult("La contraseña debe de contener al menos una minuscula");
 
-            // if (!password.Any(char.IsDigit))
-                //return new ValidationResult("La contraseña debe contener al menos un número.");
-
             if (!Regex.IsMatch(password, @"[^a-zA-Z0-9]"))
                 return new ValidationResult("La contraseña debe contener al menos un caracter especial");
 

@@ -165,7 +165,7 @@ builder.Services.AddRateLimiter(options =>
         }
     };
 });
-
+/*
 builder.WebHost.ConfigureKestrel(options =>
 {
     options.ListenLocalhost(5283, listenOptions =>
@@ -174,7 +174,7 @@ builder.WebHost.ConfigureKestrel(options =>
     });
 
     options.ListenLocalhost(5284);
-});
+});*/
 
 //Stripe
 StripeConfiguration.ApiKey = builder.Configuration["Stripe:Secretkey"];
@@ -235,6 +235,7 @@ app.UseSwaggerUI(c =>
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    db.Database.Migrate();
     DbInitializer.SeedSuperAdmin(db);
 }
 

@@ -3,52 +3,20 @@
   "WorkspaceRootPath": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|c:\\users\\famra\\source\\repos\\concesionario\\concesionario\\concesionario\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|solutionrelative:concesionario\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|c:\\users\\famra\\source\\repos\\concesionario\\concesionario\\concesionario\\views\\usuario\\registro.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|solutionrelative:concesionario\\views\\usuario\\registro.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|c:\\users\\famra\\source\\repos\\concesionario\\concesionario\\concesionario\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|solutionrelative:concesionario\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|c:\\users\\famra\\source\\repos\\concesionario\\concesionario\\concesionario\\views\\colores\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|solutionrelative:concesionario\\views\\colores\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|c:\\users\\famra\\source\\repos\\concesionario\\concesionario\\concesionario\\views\\colores\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|solutionrelative:concesionario\\views\\colores\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|c:\\users\\famra\\source\\repos\\concesionario\\concesionario\\concesionario\\views\\colores\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|solutionrelative:concesionario\\views\\colores\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|c:\\users\\famra\\source\\repos\\concesionario\\concesionario\\concesionario\\controllers\\colorescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|solutionrelative:concesionario\\controllers\\colorescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|c:\\users\\famra\\source\\repos\\concesionario\\concesionario\\concesionario\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|solutionrelative:concesionario\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|c:\\users\\famra\\source\\repos\\concesionario\\concesionario\\concesionario\\models\\color.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|solutionrelative:concesionario\\models\\color.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|c:\\users\\famra\\source\\repos\\concesionario\\concesionario\\concesionario\\controllers\\usuariocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|solutionrelative:concesionario\\controllers\\usuariocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|c:\\users\\famra\\source\\repos\\concesionario\\concesionario\\concesionario\\views\\usuario\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|solutionrelative:concesionario\\views\\usuario\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|c:\\users\\famra\\source\\repos\\concesionario\\concesionario\\concesionario\\views\\usuario\\restablecerpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|solutionrelative:concesionario\\views\\usuario\\restablecerpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|c:\\users\\famra\\source\\repos\\concesionario\\concesionario\\concesionario\\views\\usuario\\recuperarpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|solutionrelative:concesionario\\views\\usuario\\recuperarpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|c:\\users\\famra\\source\\repos\\concesionario\\concesionario\\concesionario\\models\\usuario.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|solutionrelative:concesionario\\models\\usuario.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|c:\\users\\famra\\source\\repos\\concesionario\\concesionario\\concesionario\\models\\validacionpasswordattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{958430E4-64F9-4D5B-9CA5-026CEC722466}|Concesionario\\Concesionario.csproj|solutionrelative:concesionario\\models\\validacionpasswordattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -58,159 +26,56 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
+              "Title": "Registro.cshtml",
+              "DocumentMoniker": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Views\\Usuario\\Registro.cshtml",
+              "RelativeDocumentMoniker": "Concesionario\\Views\\Usuario\\Registro.cshtml",
+              "ToolTip": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Views\\Usuario\\Registro.cshtml",
+              "RelativeToolTip": "Concesionario\\Views\\Usuario\\Registro.cshtml",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAAKcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-08-08T22:09:33.402Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ValidacionPasswordAttribute.cs",
+              "DocumentMoniker": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Models\\ValidacionPasswordAttribute.cs",
+              "RelativeDocumentMoniker": "Concesionario\\Models\\ValidacionPasswordAttribute.cs",
+              "ToolTip": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Models\\ValidacionPasswordAttribute.cs",
+              "RelativeToolTip": "Concesionario\\Models\\ValidacionPasswordAttribute.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAQwBYAAABlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-08T22:08:49.21Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "_Layout.cshtml",
               "DocumentMoniker": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Views\\Shared\\_Layout.cshtml",
               "RelativeDocumentMoniker": "Concesionario\\Views\\Shared\\_Layout.cshtml",
               "ToolTip": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Views\\Shared\\_Layout.cshtml",
               "RelativeToolTip": "Concesionario\\Views\\Shared\\_Layout.cshtml",
-              "ViewState": "AgIAABUAAAAAAAAAAAAAACoAAAAvAAAAAAAAAA==",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAABsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-08-08T03:44:06.586Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-08-08T07:28:20.745Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Edit.cshtml",
-              "DocumentMoniker": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Views\\Colores\\Edit.cshtml",
-              "RelativeDocumentMoniker": "Concesionario\\Views\\Colores\\Edit.cshtml",
-              "ToolTip": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Views\\Colores\\Edit.cshtml",
-              "RelativeToolTip": "Concesionario\\Views\\Colores\\Edit.cshtml",
-              "ViewState": "AgIAAA0AAAAAAAAAAAAuwDEAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-08-08T03:43:18.856Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Create.cshtml",
-              "DocumentMoniker": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Views\\Colores\\Create.cshtml",
-              "RelativeDocumentMoniker": "Concesionario\\Views\\Colores\\Create.cshtml",
-              "ToolTip": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Views\\Colores\\Create.cshtml",
-              "RelativeToolTip": "Concesionario\\Views\\Colores\\Create.cshtml",
-              "ViewState": "AgIAAA8AAAAAAAAAAAAuwDAAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-08-08T03:42:51.515Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Views\\Colores\\Index.cshtml",
-              "RelativeDocumentMoniker": "Concesionario\\Views\\Colores\\Index.cshtml",
-              "ToolTip": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Views\\Colores\\Index.cshtml",
-              "RelativeToolTip": "Concesionario\\Views\\Colores\\Index.cshtml",
-              "ViewState": "AgIAABoAAAAAAAAAAAAuwDsAAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-08-08T03:42:02.842Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "ColoresController.cs",
-              "DocumentMoniker": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Controllers\\ColoresController.cs",
-              "RelativeDocumentMoniker": "Concesionario\\Controllers\\ColoresController.cs",
-              "ToolTip": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Controllers\\ColoresController.cs",
-              "RelativeToolTip": "Concesionario\\Controllers\\ColoresController.cs",
-              "ViewState": "AgIAADgAAAAAAAAAAAAswEMAAAAKAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Program.cs",
+              "RelativeDocumentMoniker": "Concesionario\\Program.cs",
+              "ToolTip": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Program.cs",
+              "RelativeToolTip": "Concesionario\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAO0AAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-08T03:39:51.926Z",
+              "WhenOpened": "2026-08-08T06:51:41.491Z",
               "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "AppDbContext.cs",
-              "DocumentMoniker": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\AppDbContext.cs",
-              "RelativeDocumentMoniker": "Concesionario\\AppDbContext.cs",
-              "ToolTip": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\AppDbContext.cs",
-              "RelativeToolTip": "Concesionario\\AppDbContext.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAABcAAAAyAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-08T03:34:38.662Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "Color.cs",
-              "DocumentMoniker": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Models\\Color.cs",
-              "RelativeDocumentMoniker": "Concesionario\\Models\\Color.cs",
-              "ToolTip": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Models\\Color.cs",
-              "RelativeToolTip": "Concesionario\\Models\\Color.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-08T02:57:08.099Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "Login.cshtml",
-              "DocumentMoniker": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Views\\Usuario\\Login.cshtml",
-              "RelativeDocumentMoniker": "Concesionario\\Views\\Usuario\\Login.cshtml",
-              "ToolTip": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Views\\Usuario\\Login.cshtml",
-              "RelativeToolTip": "Concesionario\\Views\\Usuario\\Login.cshtml",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAAEIAAAASAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-08-08T02:20:35.761Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "RestablecerPassword.cshtml",
-              "DocumentMoniker": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Views\\Usuario\\RestablecerPassword.cshtml",
-              "RelativeDocumentMoniker": "Concesionario\\Views\\Usuario\\RestablecerPassword.cshtml",
-              "ToolTip": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Views\\Usuario\\RestablecerPassword.cshtml",
-              "RelativeToolTip": "Concesionario\\Views\\Usuario\\RestablecerPassword.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACQAAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-08-08T02:20:20.424Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "RecuperarPassword.cshtml",
-              "DocumentMoniker": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Views\\Usuario\\RecuperarPassword.cshtml",
-              "RelativeDocumentMoniker": "Concesionario\\Views\\Usuario\\RecuperarPassword.cshtml",
-              "ToolTip": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Views\\Usuario\\RecuperarPassword.cshtml",
-              "RelativeToolTip": "Concesionario\\Views\\Usuario\\RecuperarPassword.cshtml",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAACQAAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-08-08T02:19:05.444Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "UsuarioController.cs",
-              "DocumentMoniker": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Controllers\\UsuarioController.cs",
-              "RelativeDocumentMoniker": "Concesionario\\Controllers\\UsuarioController.cs",
-              "ToolTip": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Controllers\\UsuarioController.cs",
-              "RelativeToolTip": "Concesionario\\Controllers\\UsuarioController.cs",
-              "ViewState": "AgIAAFwBAAAAAAAAAAAmwHUBAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-08T01:45:07.718Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "Usuario.cs",
-              "DocumentMoniker": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Models\\Usuario.cs",
-              "RelativeDocumentMoniker": "Concesionario\\Models\\Usuario.cs",
-              "ToolTip": "C:\\Users\\famra\\source\\repos\\Concesionario\\Concesionario\\Concesionario\\Models\\Usuario.cs",
-              "RelativeToolTip": "Concesionario\\Models\\Usuario.cs",
-              "ViewState": "AgIAAAIAAAAAAAAAAAAAwCIAAAAnAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-08T01:39:43.829Z"
             }
           ]
         }
